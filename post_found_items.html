@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Report Found Item</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f4f8;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .form-container {
+      margin-top: 50px;
+      background-color: #ffffff;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 500px;
+    }
+
+    h2 {
+      font-family: monospace;
+      font-size: 30px;
+      text-align: center;
+      color: #333;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 625;
+      color: #555;
+    }
+
+    input[type="text"],
+    input[type="file"],
+    input[type="datetime-local"],
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    input[type="submit"] {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      width: 100%;
+      transition: background-color 0.3s;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #0056b3;
+    }
+
+    .note {
+      font-size: 12px;
+      font-weight: 650;
+      color: #888;
+      margin-top: -15px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Report Found Item</h2>
+    <form action="post_found_items.php" method="post" enctype="multipart/form-data">
+
+      <label for="title">Item Title:</label>
+      <input type="text" name="title" id="title" placeholder="e.g. Black Wallet" required>
+
+      <label for="description">Item Description:</label>
+      <textarea name="description" id="description" placeholder="Provide a short description..." required></textarea>
+
+      <label for="status">Status:</label>
+      <input type="text" name="status" id="status" value="FOUND" readonly>
+
+      <label for="location">Location (Found):</label>
+      <input type="text" name="location" id="location" placeholder="e.g. 6th floor café, pillar no. 24" required>
+
+      <label for="report_time">Report Time:</label>
+      <input type="datetime-local" name="report_time" id="report_time" required>
+
+      <label for="photo">Upload Photo:</label>
+      <input type="file" name="photo" id="photo" accept="image/*">
+      <p class="note">Optional. Only JPG, PNG, or GIF files are allowed.</p>
+
+      <input type="submit" value="Submit">
+    </form>
+  </div>
+
+</body>
+</html>

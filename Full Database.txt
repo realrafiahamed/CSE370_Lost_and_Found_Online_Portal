@@ -1,0 +1,90 @@
+CREATE DATABASE lostandfound;
+USE lostandfound;
+
+CREATE TABLE user (
+    User_ID INT AUTO_INCREMENT PRIMARY KEY,
+    Role VARCHAR(20) NOT NULL,
+    First_Name VARCHAR(50) NOT NULL,
+    Last_Name VARCHAR(50) NOT NULL,
+    Email VARCHAR(100) NOT NULL UNIQUE,
+    Phone_No VARCHAR(20),
+    Password VARCHAR(255) NOT NULL,
+    Admin_ID INT
+);
+
+CREATE TABLE admin (
+    Admin_ID INT AUTO_INCREMENT PRIMARY KEY,
+    Name VARCHAR(100) NOT NULL,
+    Email VARCHAR(100) NOT NULL UNIQUE
+);
+
+ALTER TABLE user
+ADD FOREIGN KEY (Admin_ID) REFERENCES admin(Admin_ID);
+
+CREATE TABLE items (
+    Item_ID INT AUTO_INCREMENT PRIMARY KEY,
+    Title VARCHAR(100) NOT NULL,
+    Description TEXT,
+    Status VARCHAR(50),
+    Location VARCHAR(100),
+    Report_Time DATETIME
+);
+
+CREATE TABLE lost_items (
+    Item_ID INT PRIMARY KEY,
+    Lost_Date DATE,
+    User_ID INT,
+    FOREIGN KEY (Item_ID) REFERENCES items(Item_ID),
+    FOREIGN KEY (User_ID) REFERENCES user(User_ID)
+);
+
+CREATE TABLE found_items (
+    Item_ID INT PRIMARY KEY,
+    Photo VARCHAR(255),
+    Admin_ID INT,
+    FOREIGN KEY (Item_ID) REFERENCES items(Item_ID),
+    FOREIGN KEY (Admin_ID) REFERENCES admin(Admin_ID)
+);
+
+CREATE TABLE claim_request (
+    Request_ID INT AUTO_INCREMENT PRIMARY KEY,
+    User_ID INT,
+    Item_ID INT,
+    Admin_ID INT,
+    FOREIGN KEY (User_ID) REFERENCES user(User_ID),
+    FOREIGN KEY (Item_ID) REFERENCES found_items(Item_ID),
+    FOREIGN KEY (Admin_ID) REFERENCES admin(Admin_ID)
+);
+
+CREATE TABLE makes (
+    User_ID INT,
+    Request_ID INT,
+    PRIMARY KEY (User_ID, Request_ID),
+    FOREIGN KEY (User_ID) REFERENCES user(User_ID),
+    FOREIGN KEY (Request_ID) REFERENCES claim_request(Request_ID)
+);
+
+CREATE TABLE refers_to (
+    Item_ID INT,
+    Request_ID INT,
+    PRIMARY KEY (Item_ID, Request_ID),
+    FOREIGN KEY (Item_ID) REFERENCES found_items(Item_ID),
+    FOREIGN KEY (Request_ID) REFERENCES claim_request(Request_ID)
+);
+
+ALTER TABLE admin
+    ADD COLUMN Password VARCHAR(60) NOT NULL;
+
+ALTER TABLE found_items
+ADD COLUMN Posted_By_User_ID INT,
+ADD FOREIGN KEY (Posted_By_User_ID) REFERENCES user(User_ID);
+
+ALTER TABLE lost_items
+ADD COLUMN submitted_by_user_id INT DEFAULT NULL,
+ADD FOREIGN KEY (submitted_by_user_id) REFERENCES users(user_id) ON DELETE SET NULL;
+ALTER TABLE claim_request ADD COLUMN status VARCHAR(20) DEFAULT 'Pending';
+
+
+
+
+

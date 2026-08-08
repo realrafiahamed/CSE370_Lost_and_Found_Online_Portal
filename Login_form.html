@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="login_style.css" type="text/css">
+    <title>TrackBrac - Login</title>
+</head>
+<body>
+
+    <div class="intro-container">
+        <h1>Welcome to TrackBRAC</h1>
+        <p>Your trusted platform to report and track lost items with ease.</p>
+    </div>
+
+    <div class="login-container">
+        <h1>Login</h1>
+        <form action="login.php" method="post">
+            <div class="input_icon">
+                <i class="fas fa-user"></i>
+                <input type="email" name="email" id="email" placeholder="Email" required>
+            </div>
+            <div class="input_icon">
+                <i class="fas fa-lock"></i>
+                <input type="password" name="password" id="password" placeholder="Password" required>
+            </div>
+            <button type="submit">Login</button>
+        </form>
+        <p>Don't have an account? <a href="Reg_form.html"><strong>SignUp</strong></a></p>
+        <p>Are You Admin? <a href="admin_login.html"><strong>Login Here</strong></a></p>
+    </div>
+</body>
+</html>

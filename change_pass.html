@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Change Password</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f5fafa;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            border: 1px solid #007BFF;
+            max-width: 600px;
+            margin: 100px auto;
+            background-color: aliceblue;
+            border-radius: 25px;
+            padding: 40px;
+        }
+
+        h2 {
+            font-size: 32px;
+            font-family: monospace;
+            text-align: center;
+            color: #2e3a59;
+            margin-bottom: 30px;
+        }
+
+        form label {
+            display: block;
+            margin-top: 20px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        form input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: border 0.2s;
+        }
+
+        form input:focus {
+            border-color: #007b83;
+            outline: none;
+        }
+
+        .btn {
+            background-color: #007b83;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            margin-top: 30px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #005f66;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Change Password</h2>
+        <form action="changepass.php" method="POST">
+            <label for="current-password">Current Password</label>
+            <input type="password" id="current-password" name="current_password" required>
+
+            <label for="new-password">New Password</label>
+            <input type="password" id="new-password" name="new_password" required>
+
+            <label for="confirm-password">Confirm New Password</label>
+            <input type="password" id="confirm-password" name="confirm_password" required>
+
+            <button class="btn" type="submit">Save Changes</button>
+        </form>
+    </div>
+</body>
+</html>

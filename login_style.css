@@ -1,0 +1,124 @@
+body {
+    padding: 0;
+    margin: 0;
+    background-attachment: fixed;
+    background-image: url('login_bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+/* Intro container */
+.intro-container {
+    text-align: center;
+    color: #003153;
+    margin-top: 60px;
+    margin-bottom: 10px;
+}
+
+.intro-container h1 {
+    font-size: 40px;
+    font-weight: 700;
+    color: #000080;
+    margin-bottom: 10px;
+}
+
+.intro-container p {
+    font-size: 18px;
+    color: #2F4F4F;
+    margin-top: 0;
+    margin-bottom: 50px;
+}
+
+
+.login-container {
+    background-color: #f0f8ff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    padding: 15px 30px;
+    max-width: 450px;
+    width: 100%;
+    position: relative;
+
+}
+
+.login-container p {
+    text-align: center;
+}
+
+.login-container h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #007BFF;
+    font-size: 28px;
+    font-weight: 750;
+}
+
+.login-container label,
+.login-container input {
+    display: block;
+    width: 88%;
+    margin-bottom: 20px;
+}
+
+.login-container input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    transition: border-color 0.3s ease-in-out;
+}
+
+.login-container input[type="password"]::placeholder,
+.login-container input[type="password"]::placeholder {
+    color: #aaa;
+}
+
+.input_icon {
+    position: relative;
+}
+
+.input_icon input {
+    padding-left: 40px; /* Adjust this based on icon size */
+}
+
+.input_icon i {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: #003153;
+}
+
+.login-container input:focus + i,
+.login-container input:active {
+    color: #007bff;
+}
+
+.login-container button {
+    font-size: medium;
+    width: 100%;
+    padding: 12px;
+    background-color: #007BFF;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.login-container a {
+    color: #007BFF;
+    text-decoration: none;
+    transition: color 0.3s ease-in-out;
+}
+
+.login-container a:hover {
+    color: #0056b3;
+}

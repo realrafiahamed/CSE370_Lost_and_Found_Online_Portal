@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Report Lost Item</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f4f8;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .form-container {
+      margin-top: 50px;
+      background-color: #ffffff;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 550px;
+    }
+
+    h2 {
+      font-family: monospace;
+      font-size: 30px;
+      text-align: center;
+      color: #333;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 3px;
+      font-weight: 625;
+      color: #555;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="datetime-local"],
+    textarea {
+      width: 100%;
+      padding: 9px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    input[type="submit"] {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      width: 100%;
+      transition: background-color 0.3s;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Report Lost Item</h2>
+    <form action="report_lost_item.php" method="post">
+
+      <label for="title">Item Title:</label>
+      <input type="text" name="title" id="title" placeholder="e.g. Blue Backpack" required>
+
+      <label for="description">Item Description:</label>
+      <textarea name="description" id="description" placeholder="Provide a short description..." required></textarea>
+
+      <label for="status">Status:</label>
+      <input type="text" name="status" id="status" value="LOST" readonly>
+
+      <label for="location">Location (Lost):</label>
+      <input type="text" name="location" id="location" placeholder="e.g. Library, near main desk" required>
+
+      <label for="report_time">Report Time:</label>
+      <input type="time" name="report_time" id="report_time" required>
+      <div style="margin-top: 20px;"></div>
+
+      <label for="lost_date">Lost Date:</label>
+      <input type="date" name="lost_date" id="lost_date" required>
+
+      <input type="submit" value="Submit">
+    </form>
+  </div>
+
+</body>
+</html>

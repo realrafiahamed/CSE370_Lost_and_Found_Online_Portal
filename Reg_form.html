@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel = "stylesheet" href = "reg_style.css">
+    <title>Registration Form</title>
+</head>
+<body>
+ <div class="container">
+        <header>Create Account</header>
+        <form action="reg.php" method="POST">
+            <div class="input-box">
+                <label for="role">Select Role</label>
+                <select name="role" id="role" required>
+                    <option value="">Select Your Role</option>
+                    <option value="Student">Student</option>
+                    <option value="Faculty">Faculty Member</option>
+                    <option value="Staff">Other Staff</option>
+                </select>
+            </div>
+
+            <div class="name-box">
+            <div class="input-box">
+                <label for="first-name">First Name</label>
+                <input type="text" id="first-name" name="first-name" placeholder="Enter Your First Name" required>
+            </div>
+
+            <div class="input-box">
+                <label for="last-name">Last Name</label>
+                <input type="text" id="last-name" name="last-name" placeholder="Enter Your Last Name" required>
+            </div>
+            </div>
+
+            <div class="input-box">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter Your Email Address" required>
+            </div>
+
+            <div class="input-box">
+                <label for="phone">Phone Number</label>
+                <input type="text" id="phone" name="phone" placeholder="Enter Your Phone Number" required>
+            </div>
+
+            <div class="input-box">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter LogIn Password" required>
+            </div>
+
+            <div class="input-box">
+                <label for="confirm-password">Confirm Password</label>
+                <input type="password" id="confirm-password" name="confirm-password" placeholder="Re-Enter Login Password" required>
+            </div>
+
+            <div class="button-box">
+                <button type="submit">Register</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
